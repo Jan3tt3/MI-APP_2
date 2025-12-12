@@ -1,23 +1,22 @@
-import { Routes, Route } from "react-router-dom";
-import Header from "./components/Header";
-import SearchBar from "./components/SearchBar";
-import SearchResults from "./components/SearchResults";
-import SongDetail from "./pages/SongDetail";
 import { useState } from "react";
+import SearchBar from "./components/SearchBar/SearchBar";
+import SearchResults from "./components/SearchResults/SearchResults";
+import SongDetail from "./components/SongDetail/SongDetail";
+
+import { Routes, Route } from "react-router-dom";
 
 function App() {
-  const [artist, setArtist] = useState("");
+  const [search, setSearch] = useState("");
 
   return (
-    <div className="app-root">
-      <Header />
-      <SearchBar setArtist={setArtist} />
+    <>
+      <SearchBar search={search} setSearch={setSearch} />
 
       <Routes>
-        <Route path="/" element={<SearchResults artist={artist} />} />
+        <Route path="/" element={<SearchResults search={search} />} />
         <Route path="/song/:id" element={<SongDetail />} />
       </Routes>
-    </div>
+    </>
   );
 }
 
