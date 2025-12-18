@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { BarContainer, Input, Button } from './SearchBar.styles.';
+import { BarContainer, Input, Button } from '../SearchBar/SearchBar.styles.';
 
 
 export default function SearchBar() {

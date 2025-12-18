@@ -1,19 +1,23 @@
 const theme = {
   colors: {
-    background: "#f5f5f5",
-    text: "#222",
-    primary: "#2980b9",
-    secondary: "#2ecc71",
-    danger: "#e74c3c",
+    primary: "#1DB954",
+    secondary: "#191414",
+    background: "#121212",
+    card: "#fffff",
+    text: "#ffffff",
+    muted: "#b3b3b3"
   },
   spacing: {
-    small: "8px",
-    medium: "16px",
-    large: "24px",
+    xs: "4px",
+    sm: "8px",
+    md: "16px",
+    lg: "24px",
+    xl: "32px"
   },
-  borderRadius: {
-    normal: "6px",
-    rounded: "12px",
+  radius: {
+    sm: "6px",
+    md: "10px",
+    lg: "16px"
   }
 };
 

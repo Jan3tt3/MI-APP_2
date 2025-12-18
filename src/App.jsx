@@ -1,23 +1,20 @@
-import { useState } from "react";
 import SearchBar from "./components/SearchBar/SearchBar";
 import SearchResults from "./components/SearchResults/SearchResults";
-import SongDetail from "./components/SongDetail/SongDetail";
+import Library from "./components/Library/Library";
 
-import { Routes, Route } from "react-router-dom";
-
-function App() {
-  const [search, setSearch] = useState("");
-
+export default function App() {
   return (
-    <>
-      <SearchBar search={search} setSearch={setSearch} />
+    <div>
+      <h1>Biblioteca Musical</h1>
 
-      <Routes>
-        <Route path="/" element={<SearchResults search={search} />} />
-        <Route path="/song/:id" element={<SongDetail />} />
-      </Routes>
-    </>
+      {/* Barra de búsqueda */}
+      <SearchBar />
+
+      {/* Resultados de búsqueda */}
+      <SearchResults />
+
+      {/* Biblioteca personal (Redux) */}
+      <Library />
+    </div>
   );
 }
-
-export default App;
