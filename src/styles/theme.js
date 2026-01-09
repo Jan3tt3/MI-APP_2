@@ -2,9 +2,9 @@ const theme = {
   colors: {
     primary: "#1DB954",
     secondary: "#191414",
-    background: "#121212",
-    card: "#fffff",
-    text: "#ffffff",
+    background: "#ffffff",
+    card: "#ffffff",
+    text: "#121212",
     muted: "#b3b3b3"
   },
   spacing: {

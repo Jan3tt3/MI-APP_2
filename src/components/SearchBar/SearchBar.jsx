@@ -1,26 +1,31 @@
-import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
-import { BarContainer, Input, Button } from '../SearchBar/SearchBar.styles.';
+import { useState } from "react";
+import { useDispatch } from "react-redux";
+import { fetchSongs } from "../../redux/slices/searchSlice";
+import {
+  BarContainer,
+  Input,
+  Button
+} from "./SearchBar.styles.";
 
 
 export default function SearchBar() {
-const [query, setQuery] = useState('');
-const navigate = useNavigate();
+  const [query, setQuery] = useState("");
+  const dispatch = useDispatch();
 
+  const handleSearch = () => {
+    if (query.trim()) {
+      dispatch(fetchSongs(query));
+    }
+  };
 
-const handleSearch = () => {
-navigate(`/?search=${query}`);
-};
-
-
-return (
-<BarContainer>
-<Input
-placeholder="Busca un artista..."
-value={query}
-onChange={(e) => setQuery(e.target.value)}
-/>
-<Button onClick={handleSearch}>Buscar</Button>
-</BarContainer>
-);
+  return (
+    <BarContainer>
+      <Input
+        placeholder="Busca un artista..."
+        value={query}
+        onChange={(e) => setQuery(e.target.value)}
+      />
+      <Button onClick={handleSearch}>Buscar</Button>
+    </BarContainer>
+  );
 }

@@ -1,14 +1,13 @@
-import { createStore, combineReducers } from "redux";
-import libraryReducer from "./LibraryReducer";
+// src/redux/store.js
+import { configureStore } from "@reduxjs/toolkit";
+import libraryReducer from "./slices/librarySlice";
+import searchReducer from "./slices/searchSlice";
 
-const rootReducer = combineReducers({
-  library: libraryReducer,
+const store = configureStore({
+  reducer: {
+    library: libraryReducer,
+    search: searchReducer,
+  },
 });
-
-const store = createStore(
-  rootReducer,
-  window.__REDUX_DEVTOOLS_EXTENSION__ &&
-    window.__REDUX_DEVTOOLS_EXTENSION__()
-);
 
 export default store;

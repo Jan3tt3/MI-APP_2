@@ -6,10 +6,10 @@ export default defineConfig({
   server: {
     proxy: {
       "/api": {
-        target: "https://www.theaudiodb.com/api/v1/json/2",
+        target: "https://theaudiodb.com",
         changeOrigin: true,
-        secure: false,
-        rewrite: (path) => path.replace(/^\/api/, ""),
+        rewrite: (path) =>
+          path.replace(/^\/api/, "/api/v1/json/2"),
       },
     },
   },
